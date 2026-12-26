@@ -1,0 +1,26 @@
+<h1>Todo App</h1>
+
+<input type="text" [value]="title()" (input)="title.set($any($event.target).value)" placeholder="Add a task" />
+
+<button (click)="addTask()">
+  {{ editingId() !== null ? 'Save' : 'Add Task' }}
+</button>
+
+@if (editingId() !== null) {
+  <button (click)="cancelEdit()">Cancel</button>
+}
+
+@for (task of tasks(); track task.id) {
+  <li class="task-list">
+    <span>{{ $index + 1 }}</span>
+    <span >
+      {{ task.title }}
+    </span>
+    <span>
+      <button (click)="editTask(task)">Edit</button>
+      <button (click)="deleteTask(task.id)">Delete</button>
+    </span>
+  </li>
+} @empty {
+  <span>No Task found</span>
+}
